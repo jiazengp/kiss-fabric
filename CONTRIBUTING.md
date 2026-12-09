@@ -6,8 +6,8 @@ Thank you for helping improve KissMod. This document covers the development work
 
 KissMod targets Fabric and NeoForge across multiple Minecraft versions. Use the Gradle wrapper included in the repository; a separate Gradle installation is not required.
 
-- JDK 21 is required for Minecraft 1.x targets.
-- JDK 25 is required for Minecraft 26.x targets.
+- JDK 25 is required to run the Gradle build.
+- Minecraft 1.x targets compile with a JDK 21 toolchain and Minecraft 26.x targets with a JDK 25 toolchain. Gradle can auto-provision missing toolchains.
 - Python 3 is required for manifest, release, and artifact validation scripts.
 
 Use `./gradlew.bat` on Windows and `./gradlew` on Unix-like systems. The examples below use the Unix-like form; substitute the Windows wrapper when appropriate.

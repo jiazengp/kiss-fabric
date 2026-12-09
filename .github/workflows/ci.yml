@@ -47,10 +47,18 @@ jobs:
         with:
           python-version: "3.12"
       - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
+        id: toolchain-java
         with:
           distribution: temurin
           java-version: "21"
+      - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
+        with:
+          distribution: temurin
+          java-version: "25"
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+      - name: Register Java 21 toolchain
+        shell: bash
+        run: echo "org.gradle.java.installations.paths=${{ steps.toolchain-java.outputs.path }}" >> "$GRADLE_USER_HOME/gradle.properties"
       - name: Install release dependencies
         run: python -m pip install --requirement scripts/release-requirements.txt
       - name: Validate manifest
@@ -84,10 +92,19 @@ jobs:
         with:
           python-version: "3.12"
       - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
+        id: toolchain-java
         with:
           distribution: temurin
           java-version: ${{ matrix.java_version }}
+      - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
+        with:
+          distribution: temurin
+          java-version: "25"
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+      - name: Register matrix Java toolchain
+        if: matrix.java_version != 25
+        shell: bash
+        run: echo "org.gradle.java.installations.paths=${{ steps.toolchain-java.outputs.path }}" >> "$GRADLE_USER_HOME/gradle.properties"
       - name: Prepare Gradle target
         shell: bash
         run: |
