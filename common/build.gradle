@@ -13,6 +13,7 @@ apply plugin: hasNeoForm
 sourceSets {
     main {
         java.srcDir(capabilities.identifierNames ? 'src/mc26/java' : 'src/pre26/java')
+        java.srcDir(capabilities.modernCommandSuggestions ? 'src/mc264/java' : 'src/pre264/java')
     }
 }
 

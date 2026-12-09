@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,36 +19,33 @@ import net.minecraft.sounds.SoundEvents;
 
 public class KissCommand {
   private static final Map<UUID, Long> lastKissTimes = new HashMap<>();
+  private static volatile CommandDispatcher<CommandSourceStack> registeredDispatcher;
 
   public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
     dispatcher.register(
         Commands.literal("kiss")
-            .requires(
-                source -> {
-                  ServerPlayer player = source.getPlayer();
-                  return KissConfigs.server().enableKissCommand()
-                      && player != null
-                      && Services.PLATFORM.hasPermission(player, "command");
-                })
             .then(
                 Commands.argument("player", EntityArgument.player())
-                    .suggests(
-                        (context, builder) -> {
-                          ServerPlayer sourcePlayer = context.getSource().getPlayerOrException();
-                          return SharedSuggestionProvider.suggest(
-                              context.getSource().getServer().getPlayerList().getPlayers().stream()
-                                  .filter(player -> !KissUtils.isSamePlayer(sourcePlayer, player))
-                                  .map(ServerPlayer::getScoreboardName),
-                              builder);
-                        })
+                    .suggests(KissSuggestions.otherPlayers())
                     .executes(KissCommand::executeKiss)));
+    registeredDispatcher = dispatcher;
+  }
+
+  public static boolean isRegistered() {
+    CommandDispatcher<CommandSourceStack> dispatcher = registeredDispatcher;
+    return dispatcher != null && dispatcher.getRoot().getChild("kiss") != null;
   }
 
   private static int executeKiss(CommandContext<CommandSourceStack> context)
       throws CommandSyntaxException {
     KissServerConfig cfg = KissConfigs.server();
     CommandSourceStack source = context.getSource();
-    ServerPlayer sourcePlayer = source.getPlayerOrException();
+    ServerPlayer sourcePlayer = source.getPlayer();
+
+    if (sourcePlayer == null || !isCommandAvailable(sourcePlayer)) {
+      return 0;
+    }
+
     ServerPlayer targetPlayer = EntityArgument.getPlayer(context, "player");
 
     if (KissUtils.isSamePlayer(sourcePlayer, targetPlayer)) {
@@ -68,6 +64,11 @@ public class KissCommand {
     updateCooldown(sourcePlayer);
 
     return Command.SINGLE_SUCCESS;
+  }
+
+  static boolean isCommandAvailable(ServerPlayer player) {
+    return KissConfigs.server().enableKissCommand()
+        && Services.PLATFORM.hasPermission(player, "command");
   }
 
   private static void sendKiss(ServerPlayer source, ServerPlayer target, KissServerConfig cfg) {

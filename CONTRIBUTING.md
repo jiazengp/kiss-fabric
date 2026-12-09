@@ -82,7 +82,7 @@ The Python unit-test suite covers the manifest, release, and artifact tooling:
 python -m unittest discover -s tests -v
 ```
 
-Do not use a local root `./gradlew build` as the normal feedback loop: it executes every enabled row in one workspace and has a long GameTest tail. Use focused version/loader tasks while developing. CI expands the manifest into independent matrix jobs and allows all 25 current rows to run concurrently; the GitHub account's runner limit may queue excess rows. Release publication starts only after the complete parallel build matrix succeeds.
+Do not use a local root `./gradlew build` as the normal feedback loop: it executes every enabled row in one workspace and has a long GameTest tail. Use focused version/loader tasks while developing. CI expands the manifest into independent matrix jobs and allows all 29 current rows to run concurrently; the GitHub account's runner limit may queue excess rows. Release publication starts only after the complete parallel build matrix succeeds.
 
 CI has one preflight job for manifest validation and repository-wide formatting. The version/loader matrix starts only after preflight succeeds and excludes the already-completed Spotless task from each row.
 

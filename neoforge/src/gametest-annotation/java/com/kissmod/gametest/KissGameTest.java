@@ -1,5 +1,6 @@
 package com.kissmod.gametest;
 
+import com.kissmod.KissCommand;
 import com.kissmod.config.KissConfigData;
 import com.kissmod.config.KissConfigs;
 import net.minecraft.gametest.framework.GameTest;
@@ -10,8 +11,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 public final class KissGameTest {
   @GameTest(template = "empty", timeoutTicks = 20)
   public static void kissCommandIsRegistered(GameTestHelper helper) {
-    if (helper.getLevel().getServer().getCommands().getDispatcher().getRoot().getChild("kiss")
-        == null) {
+    if (!KissCommand.isRegistered()) {
       helper.fail("The /kiss command was not registered");
       return;
     }

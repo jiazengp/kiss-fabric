@@ -8,6 +8,19 @@ Release notes for the legacy `v1` branch remain available in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses semantic versioning for mod releases.
 
+## [2.0.0-alpha.4] - 2026-12-09
+
+### Added
+
+- Minecraft 26.4 is now supported for Fabric and NeoForge servers.
+
+### Changed
+
+- Minecraft 26.4 targets use Fabric Loader 0.20.1, Fabric API 0.169.2+26.4, NeoForge 26.4.0.0-beta, and Java 25.
+- `/kiss` applies `enableKissCommand` and the `kissmod.command` permission at execution and suggestion time. The command remains visible in the command tree because Minecraft 26.4 no longer supports dynamic command predicates.
+- NeoForge 26.4 keeps the existing `config/kissmod-server.toml` path while using the loader's synced config type.
+- Build tooling was updated to Gradle 9.9.2 and Fabric Loom 1.19.7.
+
 ## [2.0.0-alpha.3] - 2026-09-16
 
 ### Added

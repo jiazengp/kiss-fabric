@@ -6,6 +6,7 @@ def legacyMetadataFileName = capabilities.legacyMetadataFileName
 def legacyDependencyMetadata = capabilities.legacyDependencyMetadata
 def annotationGameTests = capabilities.annotationGameTests
 def eagerDataGameTests = capabilities.eagerDataGameTests
+def syncedModConfig = capabilities.syncedModConfig
 def dataGameTestSource = capabilities.identifierDataGameTests
         ? 'src/gametest-data-26/java'
         : 'src/gametest-data/java'
@@ -21,6 +22,9 @@ sourceSets {
         java.srcDir(legacyNeoGradle ? 'src/legacy/java' : 'src/modern/java')
         java.srcDir(capabilities.legacyTickEvent ? 'src/pre1205/java' : 'src/modernTick/java')
         java.srcDir(capabilities.fml10 ? 'src/fml10/java' : 'src/preFml10/java')
+        if (!legacyNeoGradle) {
+            java.srcDir(syncedModConfig ? 'src/configsynced/java' : 'src/configserver/java')
+        }
         // NeoGradle 20.4 only scans the main mod source for @GameTestHolder classes.
         // Keep these classes in the development output, then exclude them from the release JAR.
         if (annotationGameTests) {
@@ -168,6 +172,8 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 def serverEulaFile = rootProject.file("runs/${kissVersion.id}/neoforge/server/eula.txt")
 
 tasks.matching { it.name == 'runServer' }.configureEach {
+    standardInput = System.in
+    notCompatibleWithConfigurationCache('The server console is interactive')
     doFirst {
         serverEulaFile.parentFile.mkdirs()
         serverEulaFile.text = 'eula=true\n'

@@ -64,6 +64,7 @@ class ManifestMatrixTests(unittest.TestCase):
         self.assertEqual(versions["v1_21_5"], "1.21.5")
         self.assertEqual(versions["v26_2"], "26.2")
         self.assertEqual(versions["v26_3"], "26.3")
+        self.assertEqual(versions["v26_4"], "26.4")
 
     def test_matrix_only_contains_enabled_loaders(self) -> None:
         result = self.run_script("matrix")
@@ -98,6 +99,8 @@ class ManifestMatrixTests(unittest.TestCase):
             ("v26_2", "neoforge"),
             ("v26_3", "fabric"),
             ("v26_3", "neoforge"),
+            ("v26_4", "fabric"),
+            ("v26_4", "neoforge"),
         }
         self.assertEqual(rows, expected)
         self.assertIn(("v1_21_5", "fabric"), rows)
@@ -113,7 +116,7 @@ class ManifestMatrixTests(unittest.TestCase):
         self.assertTrue(all(row["java_version"] == 25 for row in payload["include"]))
         self.assertEqual(
             {row["version_id"] for row in payload["include"]},
-            {"v26_1_2", "v26_2", "v26_3"},
+            {"v26_1_2", "v26_2", "v26_3", "v26_4"},
         )
 
     def test_matrix_rows_include_gradle_tasks(self) -> None:

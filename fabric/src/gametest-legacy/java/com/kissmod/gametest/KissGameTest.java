@@ -1,5 +1,6 @@
 package com.kissmod.gametest;
 
+import com.kissmod.KissCommand;
 import com.kissmod.config.KissConfigData;
 import com.kissmod.config.KissConfigs;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
@@ -9,8 +10,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 public final class KissGameTest implements FabricGameTest {
   @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 20)
   public void kissCommandIsRegistered(GameTestHelper helper) {
-    if (helper.getLevel().getServer().getCommands().getDispatcher().getRoot().getChild("kiss")
-        == null) {
+    if (!KissCommand.isRegistered()) {
       helper.fail("The /kiss command was not registered");
       return;
     }

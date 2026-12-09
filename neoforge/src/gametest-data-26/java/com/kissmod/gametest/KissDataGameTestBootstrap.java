@@ -1,9 +1,9 @@
 package com.kissmod.gametest;
 
 import com.kissmod.Constants;
+import com.kissmod.KissCommand;
 import com.kissmod.config.KissConfigData;
 import com.kissmod.config.KissConfigs;
-import java.util.Objects;
 import net.minecraft.core.Holder;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestInstance;
@@ -39,10 +39,7 @@ public final class KissDataGameTestBootstrap {
   }
 
   private static void checkCommand(GameTestHelper helper) {
-    var server =
-        Objects.requireNonNull(
-            helper.getLevel().getServer(), "The GameTest server was not available");
-    if (server.getCommands().getDispatcher().getRoot().getChild("kiss") == null) {
+    if (!KissCommand.isRegistered()) {
       helper.fail(Component.literal("The /kiss command was not registered"));
       return;
     }

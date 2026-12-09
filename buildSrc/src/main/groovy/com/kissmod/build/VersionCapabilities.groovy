@@ -27,6 +27,7 @@ final class VersionCapabilities {
         [
                 unobfuscatedMappings: minecraft26,
                 identifierNames     : identifierNames,
+                modernCommandSuggestions: atLeast(minecraftVersion, '26.4'),
                 fabric              : [
                         levelTickEvent: minecraft26,
                         modernGameTests: !LEGACY_FABRIC_GAMETESTS.contains(minecraftVersion)
@@ -40,6 +41,7 @@ final class VersionCapabilities {
                         annotationGameTests      : ANNOTATION_NEOFORGE_GAMETESTS.contains(minecraftVersion),
                         eagerDataGameTests       : EAGER_NEOFORGE_DATA_GAMETESTS.contains(minecraftVersion) || minecraft26,
                         identifierDataGameTests  : identifierNames,
+                        syncedModConfig         : atLeast(minecraftVersion, '26.4'),
                         // NeoForge 26.3 replaced the mod icon metadata key: logoFile is deprecated
                         // in favour of iconFile/bannerFile. Older loaders reject the new keys.
                         modernModIconMetadata    : atLeast(minecraftVersion, '26.3'),
