@@ -84,4 +84,18 @@ class VersionCapabilitiesTest {
         assertFalse(VersionCapabilities.forMinecraft('26.2').neoforge.modernModIconMetadata)
         assertFalse(VersionCapabilities.forMinecraft('1.21.11').neoforge.modernModIconMetadata)
     }
+
+    @Test
+    void keeps264CapabilitiesFor2641() {
+        Map capabilities = VersionCapabilities.forMinecraft('26.4.1')
+
+        assertTrue(capabilities.unobfuscatedMappings)
+        assertTrue(capabilities.identifierNames)
+        assertTrue(capabilities.modernCommandSuggestions)
+        assertTrue(capabilities.fabric.modernGameTests)
+        assertTrue(capabilities.neoforge.syncedModConfig)
+        assertTrue(capabilities.neoforge.modernModIconMetadata)
+        assertTrue(capabilities.neoforge.fml10)
+        assertTrue(capabilities.neoforge.eagerDataGameTests)
+    }
 }

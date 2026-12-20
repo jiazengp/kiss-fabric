@@ -8,6 +8,16 @@ Release notes for the legacy `v1` branch remain available in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses semantic versioning for mod releases.
 
+## [2.0.0-alpha.5] - 2026-12-20
+
+### Added
+
+- Minecraft 26.4.1 is now supported for Fabric and NeoForge servers.
+
+### Changed
+
+- Minecraft 26.4.1 targets use Fabric Loader 0.20.1, Fabric API 0.170.0+26.4.1, Fabric Permissions API 0.7.2, NeoForge 26.4.1.3-beta, NeoForm 26.4.1-1, and Java 25.
+
 ## [2.0.0-alpha.4] - 2026-12-09
 
 ### Added
